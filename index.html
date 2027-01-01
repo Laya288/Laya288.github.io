@@ -723,6 +723,13 @@
       .a4-sheet { box-shadow: none; padding: 0; }
       .resume-toolbar, .fp-back { display: none !important; }
     }
+
+    /* Closed scenes must not catch the mouse */
+    .scene-modal:not(.open) { visibility: hidden; transition: opacity .48s ease, clip-path .7s ease, visibility 0s linear .7s; }
+
+    /* Card captions */
+    .card-tag { position: absolute; left: 14px; bottom: 14px; z-index: 4; pointer-events: none; padding: 7px 13px; border-radius: 999px; background: rgba(12,12,14,.72); border: 1px solid rgba(216,195,158,.45); color: var(--gold); font: 500 9.5px var(--mono); letter-spacing: .18em; text-transform: uppercase; transition: opacity .3s ease; }
+    .art-card:hover .card-tag, .art-card:focus-visible .card-tag { opacity: 0; }
   </style>
 </head>
 <body>
@@ -842,6 +849,7 @@
               <path d="M210,335 C255,330 275,380 245,420 C215,455 180,410 190,365 Z" fill="#e6edf2" />
               <path d="M355,390 C425,350 475,380 465,445 C450,490 365,480 345,435 Z" fill="#f3f5f6" />
             </svg>
+            <span class="card-tag">Work &amp; Education</span>
             <div class="cube-overlay">
               <svg class="cube-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <rect x="2" y="2" width="84" height="84" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.9)" stroke-width="0.9" />
@@ -870,6 +878,7 @@
               <circle cx="282" cy="182" r="14" fill="#c28c4e" />
               <path d="M262,202 Q282,195 302,206 L310,315 L292,315 L288,365 L272,365 L270,315 L254,312 Z" fill="#183d3d" />
             </svg>
+            <span class="card-tag">Side Projects</span>
             <div class="cube-overlay">
               <svg class="cube-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <rect x="2" y="2" width="84" height="84" fill="rgba(16,28,40,0.14)" stroke="rgba(255,255,255,0.9)" stroke-width="0.9" />
@@ -1622,7 +1631,7 @@ ORDER BY qty_on_hand ASC;</pre>
       const card = document.createElement("article");
       card.className = "project-card";
       card.setAttribute("data-cursor", "lg");
-      card.setAttribute("data-cursor-text", "VIEW");
+      card.setAttribute("data-cursor-text", "OPEN");
       card.innerHTML = `
         <span class="project-date">${proj.date}</span>
         <span class="project-num">${proj.num}</span>
